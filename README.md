@@ -16,7 +16,7 @@ under the license terms in LICENSE. It is classified as ECCN 5D002 and
 is subject to the US Export Administration Regulations (EAR) at 15 CFR
 Parts 730-774. Pursuant to 15 CFR §742.15(b), notification of public
 availability was provided to the US Bureau of Industry and Security
-(BIS) and the National Security Agency (NSA) on pending — see issue #1,
+(BIS) and the National Security Agency (NSA) on 2026-12-11,
 citing this repository URL. No further authorization is required for
 export or reexport so long as the source code remains publicly available
 and unmodified relative to this repository.
