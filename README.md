@@ -68,6 +68,34 @@ on native). The wrapping handle is a non-extractable AES-GCM key
 generated via WebCrypto so a stolen on-disk blob alone cannot be
 unwrapped without origin/sandbox access.
 
+### `messageCrypto.js`
+
+AES-256-GCM encryption of message bodies and image bytes under a
+per-conversation key, with the associated data (AAD) that binds each
+ciphertext to its row: `buildMessageAad`, `buildImageAad`,
+`encryptMessageText`, `decryptMessageText`, `encryptImageBytes`,
+`decryptImageBytes`, `enrichDecryptedRow`.
+
+```
+text  AAD = conversation_id ‖ client_id ‖ sender_id ‖ key_version_le32
+image AAD = image_path ‖ sender_id ‖ key_version_le32
+```
+
+### `userKeys.js`
+
+The identity-key lifecycle: generating the X25519 identity keypair at
+registration, wrapping its private key under a PBKDF2-derived key from
+the account password and, separately, from a 12-word recovery
+passphrase, and unwrapping or re-wrapping it on sign-in, password
+change, recovery and reset (`buildUserKeysBootstrap`,
+`unwrapIdentityWithPassword`, `rotatePasswordWrapping`,
+`rotateRecoveryWrapping`, `recoverIdentityWithPassphrase`,
+`resetIdentityKey`, `mintUserKeysIfMissing`, `fetchIdentityPublicKey`,
+`confirmRecoveryPassphrase`), plus the `bytea` decoding helpers
+`decodeBytea` and `decodeRealtimeBytea`. Storage calls go through a
+Supabase-compatible client the host passes in; the module imports
+nothing outside this repository.
+
 ### `wordlist.js`
 
 `generateRecoveryPassphrase()`, `canonicalisePassphrase(input)`,
@@ -106,6 +134,7 @@ exposes the Web Crypto API (`globalThis.crypto.subtle`):
 ```js
 import { aesGcmEncrypt, deriveKekFromPassword } from 'camo-crypto/crypto';
 import { createKeyManager } from 'camo-crypto/keyManager';
+import { encryptMessageText } from 'camo-crypto/messageCrypto';
 import { generateRecoveryPassphrase } from 'camo-crypto/wordlist';
 ```
 
@@ -124,7 +153,8 @@ specific implementations.
 ## Mirror mechanics
 
 This repository is updated by a script in the upstream Camo Chat
-codebase. The upstream `src/core/{crypto,keyManager,wordlist}.js`
+codebase. The upstream
+`src/core/{crypto,keyManager,messageCrypto,userKeys,wordlist}.js`
 + `wordlists/effShortV2.js` are copied here verbatim on each release;
 the static files (`README.md`, `LICENSE`, `package.json`, `index.js`)
 are owned by the upstream `compliance/camo-crypto/` directory and

@@ -9,12 +9,16 @@
     ".": "./index.js",
     "./crypto": "./crypto.js",
     "./keyManager": "./keyManager.js",
+    "./messageCrypto": "./messageCrypto.js",
+    "./userKeys": "./userKeys.js",
     "./wordlist": "./wordlist.js"
   },
   "files": [
     "index.js",
     "crypto.js",
     "keyManager.js",
+    "messageCrypto.js",
+    "userKeys.js",
     "wordlist.js",
     "wordlists/",
     "LICENSE",
